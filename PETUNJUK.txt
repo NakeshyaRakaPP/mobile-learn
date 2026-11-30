@@ -1,0 +1,64 @@
+STYLE 26 - MULAI DARI ULANG (FOLDER BARU)
+Tugas Mobile Programming (dosen: Sata Lesmana)
+================================================================
+
+Zip ini berisi project style-26 yang LENGKAP dari nol:
+welcome + register + login style 26, Supabase Auth,
+dan tampilan dompet persis repo latihan dosen
+(kartu gradient, carousel, form dompet, profile, Redux auth).
+Folder lama tidak dipakai lagi.
+
+
+LANGKAH-LANGKAH
+================================================================
+
+1. FOLDER BARU
+   Buat folder kosong baru (misalnya style-26-baru),
+   extract zip ini ke dalamnya. Isi zip langsung jadi
+   isi folder project.
+
+2. FILE .env
+   Di folder project, buat file bernama .env berisi:
+       EXPO_PUBLIC_SUPABASE_URL=...
+       EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=...
+   Ambil nilainya dari Supabase Dashboard > Project Settings >
+   API Keys (pakai publishable key, JANGAN secret key).
+   Contoh formatnya ada di .env.example.
+   Akun login lamamu tetap bisa dipakai, project Supabase-nya sama.
+
+3. DATABASE (pilih SATU)
+   Supabase Dashboard > SQL Editor > New query > paste > Run.
+
+   Opsi A - mulai bersih (disarankan untuk mulai ulang):
+       jalankan supabase/dompet-baru.sql
+       Tabel dompet dibuat ulang dengan skema dosen.
+       Dompet lama terhapus, tapi itu cuma data tes.
+
+   Opsi B - dompet lama dipertahankan:
+       jalankan supabase/migrasi-dompet-dosen.sql
+       Kolom tabel lama diubah jadi skema dosen,
+       isi dompet tetap ada.
+
+4. INSTALL + JALANKAN
+   Di terminal, di dalam folder project baru:
+       npm install
+       npx expo start -c
+
+5. CARA TES
+   a. Welcome > Next > login (atau register dulu).
+      Sudah login = langsung masuk Home.
+   b. Home: kartu ringkasan total saldo, Cash-In/Cash-Out,
+      carousel dompet, Transaksi Terakhir.
+   c. "+ Tambah" > isi form > Simpan Dompet > alert Sukses >
+      OK > dompet baru muncul di carousel.
+   d. Ikon akun kanan atas > Profile > Sign Out di menu bawah.
+
+6. PUSH KE GITHUB
+   Clone repo react-login-templates (branch Nakeshya-Raka-P-P),
+   ganti isi folder style-26 di clone itu dengan isi folder
+   project baru ini, lalu dari root clone:
+       git add style-26
+       git commit -m "feat(raka): tampilan dompet persis repo latihan dosen"
+       git push
+   PR #5 otomatis ter-update. Jangan di-merge.
+   File .env tidak ikut ter-commit (sudah di .gitignore).

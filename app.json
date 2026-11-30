@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "belajar-mobile",
-    "slug": "belajar-mobile",
+    "name": "style-26",
+    "slug": "style-26",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "belajarmobile",
+    "scheme": "style26",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
@@ -20,6 +20,7 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
+      "bundler": "metro",
       "output": "static",
       "favicon": "./assets/images/favicon.png"
     },

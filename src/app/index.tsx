@@ -1,98 +1,135 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from "expo-router";
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { MySocialButton } from "../components";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+export default function WelcomeScreen() {
+  const router = useRouter();
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <ScrollView style={styles.body} contentContainerStyle={styles.scrollContent}>
+      <View style={styles.card}>
+        <Image
+          style={styles.cardImage}
+          source={require("@/assets/images/motorcycle.png")}
+        />
+      </View>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      <Text style={styles.textTitle}>Hi, Wecome to appName!👋</Text>
+      <Text style={styles.textDesc}>Hello again, you've been missed!</Text>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      <TouchableOpacity
+        style={styles.primaryButton}
+        onPress={() => router.push("/login")}
+      >
+        <Text style={styles.primaryButtonText}>Next</Text>
+      </TouchableOpacity>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+      <View style={styles.dividerRow}>
+        <View style={styles.dividerLine} />
+        <Text style={styles.dividerText}>Or With</Text>
+        <View style={styles.dividerLine} />
+      </View>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      <View style={styles.socialRow}>
+        <MySocialButton
+          icon="github"
+          text="GitHub"
+          action={() => console.log("GitHub pressed")}
+        />
+        <MySocialButton
+          icon="gitlab"
+          text="GitLab"
+          action={() => console.log("GitLab pressed")}
+        />
+      </View>
+
+      <View style={styles.bottomRow}>
+        <Text style={styles.bottomText}>Don't have an account ? </Text>
+        <TouchableOpacity onPress={() => router.push("/register")}>
+          <Text style={styles.bottomLink}>Sign Up</Text>
+        </TouchableOpacity>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  body: {
+    backgroundColor: "white",
+  },
+  scrollContent: {
+    flexGrow: 1,
+    paddingHorizontal: 28,
+    paddingTop: 24,
+    paddingBottom: 32,
+  },
+  card: {
+    height: 340,
+    borderRadius: 36,
+    overflow: "hidden",
+    backgroundColor: "#E0FAFB",
+  },
+  cardImage: {
+    width: "100%",
+    height: "100%",
+  },
+  textTitle: {
+    fontSize: 28,
+    fontWeight: "700",
+    color: "#000000",
+    marginTop: 32,
+  },
+  textDesc: {
+    fontSize: 14,
+    color: "#8E8E93",
+    marginTop: 6,
+  },
+  primaryButton: {
+    height: 56,
+    borderRadius: 14,
+    backgroundColor: "#4E0189",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: 32,
+  },
+  primaryButtonText: {
+    color: "#FFFFFF",
+    fontSize: 17,
+    fontWeight: "600",
+  },
+  dividerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 28,
+  },
+  dividerLine: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    height: 1,
+    backgroundColor: "#E0E0E0",
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+  dividerText: {
+    marginHorizontal: 16,
+    fontSize: 14,
+    color: "#8E8E93",
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  socialRow: {
+    flexDirection: "row",
+    gap: 16,
+    marginTop: 20,
   },
-  title: {
-    textAlign: 'center',
+  bottomRow: {
+    flexDirection: "row",
+    justifyContent: "center",
+    marginTop: "auto",
+    paddingTop: 48,
   },
-  code: {
-    textTransform: 'uppercase',
+  bottomText: {
+    fontSize: 14,
+    color: "#8E8E93",
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  bottomLink: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: "#4E0189",
   },
 });
